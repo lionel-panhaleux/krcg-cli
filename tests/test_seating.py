@@ -108,6 +108,14 @@ def test_add_remove(capsys):
     assert set(int(i) for i in result.split()[2].split(",")) == players
 
 
+def test_remove_absent_player(cli):
+    """Reject an absent player without printing a seating."""
+    code, out, err = cli("seating", "12", "--remove", "13")
+    assert code == 1
+    assert out == ""
+    assert err == "trying to remove 13 but they are absent\n"
+
+
 def test_simple_scoring():
     """Check the scoring of a given seating."""
     result = local_execute(

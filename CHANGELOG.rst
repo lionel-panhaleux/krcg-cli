@@ -1,3 +1,8 @@
+3.1 (unreleased)
+----------------
+
+- Fix a crash in `seating --remove` when a player is absent
+
 3.0 (2026-09-04)
 ----------------
 
