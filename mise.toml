@@ -64,7 +64,7 @@ run = '''
 set -euo pipefail
 uv version --bump "${usage_level:-minor}"
 VERSION="$(uv version --short --color never)"
-git add pyproject.toml
+git add pyproject.toml uv.lock
 git commit -m "Release ${VERSION}" && git tag "v${VERSION}"
 git push origin main --tags
 '''
@@ -74,8 +74,7 @@ description = "Publish built package to PyPI (token from ~/.pypi_token)"
 run = 'UV_PUBLISH_TOKEN="$(tr -d "\n" < ~/.pypi_token)" uv publish'
 
 [tasks.release]
-description = "Release a new version (minor | major)"
-depends = ["clean-build", "check", "test"]
+description = "Update deps, test, bump, tag, build, and publish a new version (minor | major)"
 usage = '''
 arg "[level]" default="minor" help="Version bump level" {
     choices "minor" "major"
@@ -84,6 +83,14 @@ arg "[level]" default="minor" help="Version bump level" {
 run = '''
 #!/usr/bin/env bash
 set -euo pipefail
+mise run check
+mise run update
+mise run clean-build
+mise run test
+if ! git diff --exit-code --quiet uv.lock; then
+    git add uv.lock
+    git commit -m "Update dependencies"
+fi
 mise run bump "${usage_level:-minor}"
 mise run build
 mise run publish

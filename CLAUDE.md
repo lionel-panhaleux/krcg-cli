@@ -18,7 +18,7 @@ This project uses [`uv`](https://github.com/astral-sh/uv) for dependencies and [
 - `mise run typecheck` — `ty check krcg_cli`
 - `mise run test` — `lint` and `typecheck`, then `uv run pytest -vvs`
 - `mise run update` — upgrade dependencies (`uv sync --upgrade --group dev`)
-- `mise run release [minor|major]` — test, bump the version in `pyproject.toml`, tag, push, build and publish to PyPI (needs `~/.pypi_token`). `pyproject.toml` always carries the *last released* version; write the next release notes under an "(unreleased)" heading in `CHANGELOG.rst`.
+- `mise run release [minor|major]` — update deps, test, commit lockfile bumps, bump the version in `pyproject.toml`, tag, push, build and publish to PyPI (needs `~/.pypi_token`). `pyproject.toml` always carries the *last released* version; write the next release notes under an "(unreleased)" heading in `CHANGELOG.rst`.
 
 Run a single test: `uv run pytest tests/test_search.py::test_filters -vvs`
 
