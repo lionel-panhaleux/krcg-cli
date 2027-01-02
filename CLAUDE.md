@@ -10,17 +10,19 @@ The library lives in the sibling repository `../krcg` when it is checked out —
 
 ## Development commands
 
-This project uses [`uv`](https://github.com/astral-sh/uv) for dependencies and [`just`](https://github.com/casey/just) for tasks. Setup: `uv sync --group dev`.
+This project uses [`uv`](https://github.com/astral-sh/uv) for dependencies and [`mise`](https://mise.jdx.dev) for tasks. Setup: `uv sync --group dev`.
 
 - `uv run krcg <subcommand> ...` — run the CLI from the checkout
-- `just quality` — `ruff check`, `ruff format --check`, `ty check krcg_cli`
-- `just test` — `quality`, then `uv run pytest -vvs`
-- `just update` — upgrade dependencies (`uv sync --upgrade`)
-- `just release [minor|major]` — test, bump the version in `pyproject.toml`, tag, push, build and publish to PyPI (needs `~/.pypi_token`). `pyproject.toml` always carries the *last released* version; write the next release notes under an "(unreleased)" heading in `CHANGELOG.rst`.
+- `mise run lint` — `ruff check` and `ruff format --check`
+- `mise run fmt` — `ruff check --fix` and `ruff format`
+- `mise run typecheck` — `ty check krcg_cli`
+- `mise run test` — `lint` and `typecheck`, then `uv run pytest -vvs`
+- `mise run update` — upgrade dependencies (`uv sync --upgrade --group dev`)
+- `mise run release [minor|major]` — test, bump the version in `pyproject.toml`, tag, push, build and publish to PyPI (needs `~/.pypi_token`). `pyproject.toml` always carries the *last released* version; write the next release notes under an "(unreleased)" heading in `CHANGELOG.rst`.
 
 Run a single test: `uv run pytest tests/test_search.py::test_filters -vvs`
 
-Lint config lives in `pyproject.toml`: ruff selects `E,D,F,W,UP` with the Google docstring convention (every module, class and function gets a one-line docstring — ruff enforces it), type-checking is `ty check krcg_cli`. Keep `just quality` green.
+Lint config lives in `pyproject.toml`: ruff selects `E,D,F,W,UP` with the Google docstring convention (every module, class and function gets a one-line docstring — ruff enforces it), type-checking is `ty check krcg_cli`. Keep `mise run lint` and `mise run typecheck` green.
 
 ## Code style
 

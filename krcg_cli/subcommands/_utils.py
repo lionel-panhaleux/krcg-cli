@@ -82,9 +82,7 @@ def add_twda_filters(parser: argparse.ArgumentParser) -> None:
 def filter_twda(args: argparse.Namespace) -> list[models.Deck]:
     decks = list(get_twda().values())
     if args.date_from:
-        decks = [
-            d for d in decks if (deck_date(d) or datetime.date.min) >= args.date_from
-        ]
+        decks = [d for d in decks if (deck_date(d) or datetime.date.min) >= args.date_from]
     if args.date_to:
         decks = [d for d in decks if (deck_date(d) or datetime.date.max) < args.date_to]
     if args.players:
@@ -166,8 +164,7 @@ class DimensionChoice(argparse.Action):
             except KeyError:
                 raise argparse.ArgumentError(
                     self,
-                    f"invalid choice: {value} (choose from: "
-                    f"{', '.join(choices(self.dimension))})",
+                    f"invalid choice: {value} (choose from: {', '.join(choices(self.dimension))})",
                 )
         setattr(namespace, self.dest, result)
 
@@ -445,9 +442,7 @@ def batched(iterable, n):
 
 
 def cgc_slug(card_name: str) -> str:
-    return NAMES_MAP.get(
-        card_name, caseconverter.kebabcase(unidecode.unidecode(card_name))
-    )
+    return NAMES_MAP.get(card_name, caseconverter.kebabcase(unidecode.unidecode(card_name)))
 
 
 async def get_cards_price_CGC(

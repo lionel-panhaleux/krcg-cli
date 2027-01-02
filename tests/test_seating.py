@@ -52,9 +52,7 @@ def test_add_remove(capsys):
     # Adding and removing players after first round have been played
     #
     """Check adding and removing players between rounds."""
-    result = local_execute(
-        "seating -i 1 -p 1,2,3,4,5,6,7,8,9,10,11,12 --add 13 14 --remove 5"
-    )
+    result = local_execute("seating -i 1 -p 1,2,3,4,5,6,7,8,9,10,11,12 --add 13 14 --remove 5")
     assert result
     # played round is left untouched
     assert result.split()[0] == "1,2,3,4,5,6,7,8,9,10,11,12"
@@ -86,20 +84,16 @@ def test_add_remove(capsys):
     # down to 11 players with a single round left to play is impossible
     #
     result = local_execute(
-        "seating -i 1 -p 1,2,3,4,5,6,7,8,9,10,11,12 "
-        "12,11,10,9,8,7,6,5,4,3,2,1 --remove 5"
+        "seating -i 1 -p 1,2,3,4,5,6,7,8,9,10,11,12 12,11,10,9,8,7,6,5,4,3,2,1 --remove 5"
     )
     outerr = capsys.readouterr()
-    assert (
-        outerr.err == "seating cannot be arranged - more rounds or players required\n"
-    )
+    assert outerr.err == "seating cannot be arranged - more rounds or players required\n"
     assert result == ""
     #
     # but 10 players with a single round is OK
     #
     result = local_execute(
-        "seating -i 1 -p 1,2,3,4,5,6,7,8,9,10,11,12 "
-        "12,11,10,9,8,7,6,5,4,3,2,1 --remove 5 6"
+        "seating -i 1 -p 1,2,3,4,5,6,7,8,9,10,11,12 12,11,10,9,8,7,6,5,4,3,2,1 --remove 5 6"
     )
     assert result
     assert result.split()[0] == "1,2,3,4,5,6,7,8,9,10,11,12"
@@ -110,9 +104,7 @@ def test_add_remove(capsys):
 
 def test_simple_scoring():
     """Check the scoring of a given seating."""
-    result = local_execute(
-        "seating -vi 0 -p 1,2,3,4,5,6,7,8,9 2,5,7,1,8,9,4,6,3 4,1,9,7,2,8,3,5,6"
-    )
+    result = local_execute("seating -vi 0 -p 1,2,3,4,5,6,7,8,9 2,5,7,1,8,9,4,6,3 4,1,9,7,2,8,3,5,6")
     assert result == (
         "1,2,3,4,5,6,7,8,9\n"
         "2,5,7,1,8,9,4,6,3\n"

@@ -10,9 +10,7 @@ def test(cli, snapshot):
     assert code == 0
     assert err == ""
     snapshot("top-ani-2015-2020", out)
-    code, out, err = cli(
-        "top", "-n", "3", "-o", "csv", "--from", "2020", "-c", "brujah"
-    )
+    code, out, err = cli("top", "-n", "3", "-o", "csv", "--from", "2020", "-c", "brujah")
     assert code == 0
     assert err == ""
     snapshot("top-csv-brujah-2020", out)

@@ -89,7 +89,7 @@ python package, so please refer to that repository for issues, discussions
 and contributions guidelines.
 
 Development uses [uv](https://github.com/astral-sh/uv) and
-[just](https://github.com/casey/just): `uv sync --group dev`, then `just test`.
+[mise](https://mise.jdx.dev): `uv sync --group dev`, then `mise run test`.
 See [CLAUDE.md](CLAUDE.md) for the code layout and conventions.
 
 ## Examples

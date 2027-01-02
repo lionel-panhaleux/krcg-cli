@@ -13,9 +13,7 @@ def add_parser(parser):
     """Add the deck subparser."""
     parser = parser.add_parser("deck", help="show TWDA decks")
     _utils.add_twda_filters(parser)
-    parser.add_argument(
-        "-f", "--full", action="store_true", help="display each deck content"
-    )
+    parser.add_argument("-f", "--full", action="store_true", help="display each deck content")
     parser.add_argument(
         "filter",
         metavar="TXT",
@@ -51,9 +49,7 @@ def deck(args):
         authors.append(joined_args)
         filters.clear()
     if filters:
-        sys.stderr.write(
-            f'"{" ".join(filters)}" did not match a deck #, card or author'
-        )
+        sys.stderr.write(f'"{" ".join(filters)}" did not match a deck #, card or author')
         return 1
     decks = _utils.filter_twda(args)
     if deck_ids or cards or authors:

@@ -10,18 +10,12 @@ from . import _utils
 def add_parser(parser):
     """Add the card subparser."""
     parser = parser.add_parser("card", help="show cards")
-    parser.add_argument(
-        "-i", "--international", action="store_true", help="display translations"
-    )
-    parser.add_argument(
-        "-s", "--short", action="store_true", help="display only card name"
-    )
+    parser.add_argument("-i", "--international", action="store_true", help="display translations")
+    parser.add_argument("-s", "--short", action="store_true", help="display only card name")
     parser.add_argument(
         "-t", "--text", action="store_true", help="display card text only (no rulings)"
     )
-    parser.add_argument(
-        "-l", "--links", action="store_true", help="display ruling links"
-    )
+    parser.add_argument("-l", "--links", action="store_true", help="display ruling links")
     parser.add_argument("-k", "--krcg", action="store_true", help="display KRCG format")
     _utils.add_price_option(parser)
     parser.add_argument("cards", metavar="CARD", nargs="*", help="card names or IDs")
@@ -78,9 +72,7 @@ def _card_rulings(args, card: models.Card) -> str:
     for ruling in card.rulings:
         # a token may carry the card id, `{101565|Rebirth}`: display the name only
         names = iter(ruling.cards)
-        text += rulings.RE_CARD.sub(
-            lambda _: f"{{{next(names).unique_name}}}", ruling.text
-        )
+        text += rulings.RE_CARD.sub(lambda _: f"{{{next(names).unique_name}}}", ruling.text)
         text += "\n"
     if args.links:
         references = {

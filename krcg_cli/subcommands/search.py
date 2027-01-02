@@ -29,8 +29,6 @@ def search(args):
     if args.number and args.number < len(results):
         full = len(results)
         results = results[: args.number]
-        results.append(
-            f"... {full - args.number} more results, use -n {full} to display them."
-        )
+        results.append(f"... {full - args.number} more results, use -n {full} to display them.")
     print("\n".join(results))
     return 0

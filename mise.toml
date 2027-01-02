@@ -1,0 +1,90 @@
+[tools]
+python = "3.14"
+uv = "0.14"
+
+[tasks.lint]
+description = "Lint and check formatting (ruff)"
+run = [
+  "uv run ruff check",
+  "uv run ruff format --check",
+]
+
+[tasks.fmt]
+description = "Auto-fix lint issues and format (ruff)"
+run = [
+  "uv run ruff check --fix",
+  "uv run ruff format",
+]
+
+[tasks.typecheck]
+description = "Type check (ty)"
+run = "uv run ty check krcg_cli"
+
+[tasks.test]
+description = "Run lint, typecheck, and pytest"
+depends = ["lint", "typecheck"]
+run = "uv run pytest -vvs"
+
+[tasks.update]
+description = "Upgrade dependencies (including dev)"
+run = "uv sync --upgrade --group dev"
+
+[tasks.clean-build]
+description = "Clean build artifacts"
+run = "rm -rf build dist"
+
+[tasks.clean]
+description = "Clean build and cache artifacts"
+depends = ["clean-build"]
+run = "rm -rf .pytest_cache .ruff_cache"
+
+[tasks.check]
+description = "Ensure we are on main and the working tree is clean"
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$(git branch --show-current)" != "main" ]]; then echo "Not on main branch" >&2; exit 1; fi
+if [[ -n "$(git status --porcelain)" ]]; then echo "Working directory is dirty" >&2; exit 1; fi
+'''
+
+[tasks.build]
+description = "Build the package"
+run = "uv build"
+
+[tasks.bump]
+description = "Bump version, commit, tag, and push (minor | major)"
+depends = ["check"]
+usage = '''
+arg "[level]" default="minor" help="Version bump level" {
+    choices "minor" "major"
+}
+'''
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+uv version --bump "${usage_level:-minor}"
+VERSION="$(uv version --short --color never)"
+git add pyproject.toml
+git commit -m "Release ${VERSION}" && git tag "v${VERSION}"
+git push origin main --tags
+'''
+
+[tasks.publish]
+description = "Publish built package to PyPI (token from ~/.pypi_token)"
+run = 'UV_PUBLISH_TOKEN="$(tr -d "\n" < ~/.pypi_token)" uv publish'
+
+[tasks.release]
+description = "Release a new version (minor | major)"
+depends = ["clean-build", "check", "test"]
+usage = '''
+arg "[level]" default="minor" help="Version bump level" {
+    choices "minor" "major"
+}
+'''
+run = '''
+#!/usr/bin/env bash
+set -euo pipefail
+mise run bump "${usage_level:-minor}"
+mise run build
+mise run publish
+'''

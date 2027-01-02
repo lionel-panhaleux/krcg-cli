@@ -158,9 +158,7 @@ def seat(options):
 
 def _seat(options):
     if options.players and options.played:
-        print(
-            "the [played] and [players] arguments cannot be used both", file=sys.stderr
-        )
+        print("the [played] and [players] arguments cannot be used both", file=sys.stderr)
         return 1
     if not options.players and not options.played:
         print("one of [played] or [players] arguments must be used", file=sys.stderr)
@@ -266,9 +264,7 @@ def format_anomalies(score, code):
     if code == "R5":
         return ", ".join(f"{player} twice" for player in anomalies)
     if code == "R6":
-        return ", ".join(
-            f"{p2} is {p1} {POSITIONS[p]} twice" for p1, p2, p in anomalies
-        )
+        return ", ".join(f"{p2} is {p1} {POSITIONS[p]} twice" for p1, p2, p in anomalies)
     if code == "R7":
         return ", ".join(f"{player} seats {seat} twice" for player, seat in anomalies)
     if code == "R8":

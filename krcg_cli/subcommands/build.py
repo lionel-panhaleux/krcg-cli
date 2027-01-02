@@ -10,9 +10,7 @@ from . import _utils
 
 def add_parser(parser):
     """Add the build subparser."""
-    parser = parser.add_parser(
-        "build", help="build a deck around given card(s), based on the TWDA"
-    )
+    parser = parser.add_parser("build", help="build a deck around given card(s), based on the TWDA")
     _utils.add_twda_filters(parser)
     parser.add_argument("cards", metavar="CARD", nargs="*", help="card names or IDs")
     parser.set_defaults(func=build)

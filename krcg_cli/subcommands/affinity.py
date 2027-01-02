@@ -9,9 +9,7 @@ from . import _utils
 
 def add_parser(parser):
     """Add the affinity subparser."""
-    parser = parser.add_parser(
-        "affinity", help="display cards affinity (most played together)"
-    )
+    parser = parser.add_parser("affinity", help="display cards affinity (most played together)")
     parser.add_argument(
         "--min",
         type=int,

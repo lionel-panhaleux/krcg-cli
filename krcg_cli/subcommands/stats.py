@@ -197,8 +197,7 @@ def stats(args):
     cards_db = _utils.get_cards()
     if args.folder:
         decks = [
-            krcg_parser.deck_from_txt(f.open(), cards_db)
-            for f in sorted(args.folder.glob("*.txt"))
+            krcg_parser.deck_from_txt(f.open(), cards_db) for f in sorted(args.folder.glob("*.txt"))
         ]
     else:
         decks = _utils.filter_twda(args)
@@ -231,10 +230,7 @@ def stats(args):
 
     cards_score_list = sorted(cards_score.items(), key=lambda a: a[1], reverse=True)
     cards_norm_score_list = sorted(
-        [
-            (card, round(score.vp / played[card], 2))
-            for card, score in cards_score.items()
-        ],
+        [(card, round(score.vp / played[card], 2)) for card, score in cards_score.items()],
         key=lambda a: a[1],
         reverse=True,
     )

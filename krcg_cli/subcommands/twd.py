@@ -36,9 +36,7 @@ def twd(args):
                 itertools.chain.from_iterable(
                     [c.clan] * count
                     for c, count in cards
-                    if isinstance(c, models.CryptCard)
-                    and c.clan
-                    and c.id != ANARCH_CONVERT
+                    if isinstance(c, models.CryptCard) and c.clan and c.id != ANARCH_CONVERT
                 )
             ).most_common()
             if count > 3

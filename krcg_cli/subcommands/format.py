@@ -38,9 +38,7 @@ def format(args):
     cards_db = _utils.get_cards()
     try:
         with contextlib.ExitStack() as stack:
-            source = (
-                stack.enter_context(args.infile.open()) if args.infile else sys.stdin
-            )
+            source = stack.enter_context(args.infile.open()) if args.infile else sys.stdin
             deck = krcg_parser.deck_from_txt(source, cards_db)
     except Exception as e:
         sys.stderr.write(f"Failed to parse decklist: {e}\n")

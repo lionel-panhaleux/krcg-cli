@@ -48,6 +48,9 @@ Repository = "https://github.com/lionel-panhaleux/krcg-cli"
 [tool.hatch.build.targets.wheel]
 packages = ["krcg_cli"]
 
+[tool.ruff]
+line-length = 100
+
 [tool.ruff.lint]
 select = ["E", "D", "F", "W", "UP"]
 
