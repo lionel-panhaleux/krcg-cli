@@ -184,6 +184,7 @@ def _seat(options):
                 f"trying to remove {player} but they are absent",
                 file=sys.stderr,
             )
+            return 1
         players.remove(player)
 
     try:
